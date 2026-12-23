@@ -199,23 +199,44 @@ footer{background:var(--green-background);padding:36px 32px;color:#9aa88c;font-s
 
 <main id="v-sustine">
 <style>
-#v-sustine .cap{background:#17301a;color:#fff;padding:44px 20px 48px}#v-sustine .in{max-width:920px;margin:0 auto}
-#v-sustine .cap img{width:210px;height:auto;margin-bottom:26px}
-#v-sustine h1{font:600 clamp(32px,7vw,50px)/1.06 Fraunces,Georgia,serif;margin:0 0 14px;max-width:18ch;color:#fff}
-#v-sustine .cap p{font-size:17px;max-width:58ch;color:#dfe8d8;margin:0}
-.sus3{padding:34px 20px;border-bottom:1px solid #e6e0d2}.sus3:nth-of-type(even){background:#f4efe4}
-.sus3 .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 40px;align-items:center}
-.sus3 h2{font:600 clamp(24px,5vw,32px)/1.12 Fraunces,Georgia,serif;color:#1b340c;margin:0 0 10px}.sus3 p{font-size:16px;margin:0 0 10px;max-width:56ch}
+#v-sustine .cap{position:relative;isolation:isolate;overflow:hidden;background:#17301a;color:#fff;padding:clamp(64px,13vw,130px) 20px clamp(44px,7vw,72px)}
+#v-sustine .cap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 45%;z-index:-2}
+#v-sustine .cap:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,34,18,.9),rgba(16,34,18,.62) 55%,rgba(16,34,18,.22))}
+#v-sustine .in{max-width:920px;margin:0 auto}
+#v-sustine h1{font:600 clamp(36px,7.5vw,58px)/1.05 Fraunces,Georgia,serif;margin:0 0 14px;max-width:15ch;text-wrap:balance;color:#fff}
+#v-sustine .cap p{font-size:18px;line-height:1.5;max-width:44ch;color:#fff;margin:0}
+.sus3{padding:40px 20px;border-bottom:1px solid #e6e0d2}.sus3:nth-of-type(even){background:#f4efe4}
+.sus3 .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px 44px;align-items:center}
+.sus3 h2{font:600 clamp(25px,5vw,33px)/1.12 Fraunces,Georgia,serif;color:#1b340c;margin:0 0 10px}.sus3 p{font-size:16px;margin:0 0 10px;max-width:56ch}
 .but{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;border:0;border-radius:8px;background:#ff5502;color:#1a0a00;font:700 16px/1.2 Inter,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
-.but:focus-visible{outline:3px solid #1b340c;outline-offset:3px}.sus3 .mic{font-size:14px;color:#4c5440;margin:10px 0 0}
+.but:hover{background:#ff6a20}.but:focus-visible,.sume button:focus-visible{outline:3px solid #1b340c;outline-offset:3px}.sus3 .mic{font-size:14px;color:#4c5440;margin:10px 0 0}
+.sus3 .in>*{min-width:0}
+.don{box-sizing:border-box;background:#fff;border:1px solid #e0d9c8;border-radius:12px;padding:18px}
+.sume{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.sume button{min-height:50px;border:1px solid #cfc8b6;border-radius:8px;background:#fff;color:#1b340c;font:700 16px Inter,sans-serif;cursor:pointer;padding:4px}
+.sume button[aria-pressed=true]{background:#1b340c;border-color:#1b340c;color:#fff}
+.alta{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:15px;font-weight:600;color:#1b340c}.alta input{flex:1 1 0;min-width:0;width:0;font-size:16px;min-height:46px;margin:0}
+.sus3 .gres{color:#a32c00;font-size:14px;font-weight:600;margin:0 0 10px}
 .sus3 details{font-size:15px;margin-top:14px}.sus3 summary{cursor:pointer;font-weight:600;color:#1b340c;min-height:32px}.sus3 details p{font-size:15px;margin:6px 0 0;overflow-wrap:anywhere}
-@media(max-width:700px){.sus3 .in{grid-template-columns:1fr}}
+@media(max-width:700px){.sus3 .in{grid-template-columns:1fr}#v-sustine .cap:before{background:linear-gradient(0deg,rgba(16,34,18,.92),rgba(16,34,18,.45))}}
 </style>
-<div class="cap"><div class="in"><h1>Ajutați-ne să ducem tot mai mulți copii în natură</h1><p>Ne puteți fi alături în trei feluri. Alegeți ce vi se potrivește.</p></div></div>
-<section class="sus3"><div class="in"><div><h2>Faceți o donație</h2><p>Cât vreți și când vreți.<br>Orice sumă ne ajută să mergem mai departe.</p></div><div><a class="but" href="https://donate.stripe.com/00w14p2QMdlreFR23X5ZC00" target="_blank" rel="noopener">Vreau să donez</a><p class="mic">Plătiți în siguranță prin Stripe, cu cardul, Apple Pay, Google Pay sau Revolut.</p>
+<div class="cap"><img width="1581" height="1054" srcset="/assets/imagini-weekend/copii-traseu-weekend-brasov-800.webp 800w, /assets/imagini-weekend/copii-traseu-weekend-brasov-1200.webp 1200w, /assets/imagini-weekend/copii-traseu-weekend-brasov-1581.webp 1581w" sizes="100vw" fetchpriority="high" data-fara-filigran alt="Copii cu rucsacuri în spate, mergând în șir pe o potecă prin iarba înaltă" src="/assets/imagini-weekend/copii-traseu-weekend-brasov-1200.webp"><div class="in"><h1>Fiți alături de ei la fiecare pas</h1><p>Cu ajutorul vostru ducem tot mai mulți copii în natură. Alegeți cum vreți să ne susțineți.</p></div></div>
+<section class="sus3"><div class="in"><div><h2>Faceți o donație</h2><p>Cât vreți și când vreți.<br>Orice sumă ne ajută să mergem mai departe.</p></div><div class="don">
+<div class="sume" role="group" aria-label="Alegeți suma, în lei"><button type="button" data-s="20" aria-pressed="false">20 lei</button><button type="button" data-s="50" aria-pressed="true">50 lei</button><button type="button" data-s="100" aria-pressed="false">100 lei</button><button type="button" data-s="200" aria-pressed="false">200 lei</button></div>
+<label class="alta" for="altaSuma">Altă sumă <input id="altaSuma" type="text" inputmode="numeric" maxlength="6" placeholder="lei" autocomplete="off"></label>
+<p class="gres" id="sumaGres" role="alert" hidden>Suma minimă este 10 lei.</p>
+<a class="but" id="donez" href="https://donate.stripe.com/00w14p2QMdlreFR23X5ZC00?prefilled_amount=5000" target="_blank" rel="noopener">Donez 50 de lei</a>
+<p class="mic">Plătiți în siguranță prin Stripe, cu cardul, Apple Pay, Google Pay sau Revolut.</p>
 <details data-afp-public><summary>Prefer prin transfer bancar</summary><p>Asociația Fii Pregătit, CIF 51220175<br>RON: RO18 RZBR 0000 0600 3067 4282<br>EUR: RO61 RZBR 0000 0600 3067 4284<br>Raiffeisen Bank, SWIFT RZBRROBU<br>Explicație: donație</p></details></div></div></section>
 <section class="sus3"><div class="in"><div><h2>Dați mai departe 3,5% din impozit</h2><p>Completați Formularul 230 și o parte din impozitul pe care l-ați plătit deja ajunge la asociație.</p><p><strong>Nu vă costă nimic: banii ar merge oricum la stat.</strong></p></div><div><a class="but" href="https://formular230.ro/asociatiafiipregatit" target="_blank" rel="noopener">Completez formularul</a><p class="mic">Pentru veniturile din 2026, până pe 25 mai 2027.</p></div></div></section>
-<section class="sus3"><div class="in"><div><h2>Aveți o firmă?</h2><p>Ne puteți susține printr-o sponsorizare. Ne scrieți, iar noi vă pregătim contractul.</p></div><div><a class="but" href="https://wa.me/40745482705" target="_blank" rel="noopener">Hai să vorbim</a><p class="mic">Dacă firma plătește impozit pe profit, poate scădea sponsorizarea din impozit, în limitele legii. Întrebați-vă contabilul.</p></div></div></section>
+<section class="sus3"><div class="in"><div><h2>Aveți o firmă?</h2><p>Ne puteți susține printr-o sponsorizare. Completați datele firmei și primiți contractul pe e-mail, gata de semnat.</p></div><div><a class="but" href="/sustine/firme/">Completez datele firmei</a><p class="mic">Dacă firma plătește impozit pe profit, poate scădea sponsorizarea din impozit, în limitele legii. Întrebați-vă contabilul.</p></div></div></section>
+<script>{
+const B='https://donate.stripe.com/00w14p2QMdlreFR23X5ZC00',$=i=>document.getElementById(i),b=[...document.querySelectorAll('.sume button')],a=$('altaSuma'),l=$('donez');
+const pune=n=>{l.href=B+'?prefilled_amount='+n*100;l.textContent='Donez '+n+(n%100===0||n%100>=20?' de':'')+' lei';$('sumaGres').hidden=true};
+for(const x of b)x.addEventListener('click',()=>{for(const y of b)y.setAttribute('aria-pressed',y===x);a.value='';pune(Number(x.dataset.s))});
+a.addEventListener('input',()=>{a.value=a.value.replace(/\D/g,'');const n=Number(a.value);if(!a.value){b[1].click();return}for(const y of b)y.setAttribute('aria-pressed',y.dataset.s===a.value);if(n>=10)pune(n);else{l.removeAttribute('href');l.textContent='Donez'}});
+l.addEventListener('click',e=>{if(!l.hasAttribute('href')){e.preventDefault();$('sumaGres').hidden=false;a.focus()}});
+}</script>
 </main>
 <footer>
   <div class="footer-inner" style="padding-bottom:62px">
