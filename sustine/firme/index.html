@@ -481,6 +481,19 @@ function afpSpContract(d, nr, aziIso) {
   const azi = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   let date = null, requestId = '', amprenta = '';
   $('dataPlatii').min = azi();
+  // Datele rămân doar în fila deschisă, ca un refresh să nu le șteargă. Se golesc după trimitere.
+  const CIORNA = 'afp-contract';
+  let seTrimite = false;
+  const tine = () => { try { sessionStorage.setItem(CIORNA, JSON.stringify({campuri:Object.fromEntries(new FormData($('step1'))), requestId, amprenta})); } catch (_) {} };
+  const uita = () => { try { sessionStorage.removeItem(CIORNA); } catch (_) {} };
+  try {
+    const c = JSON.parse(sessionStorage.getItem(CIORNA) || 'null');
+    if (c) {
+      for (const [k, v] of Object.entries(c.campuri)) if (k !== 'website' && $(k)) $(k).value = v;
+      requestId = c.requestId || ''; amprenta = c.amprenta || '';
+    }
+  } catch (_) {}
+  addEventListener('beforeunload', ev => { if (seTrimite) ev.preventDefault(); });
   const eroare = (mesaj, camp) => {
     $('errorBox').textContent = mesaj; $('errorBox').classList.remove('hidden');
     document.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
@@ -497,12 +510,13 @@ function afpSpContract(d, nr, aziIso) {
     $('step' + n).style.scrollMarginTop = (document.querySelector('.nav').offsetHeight + 16) + 'px';
     $('step' + n).scrollIntoView({block:'start'});
   };
-  $('step1').addEventListener('input', ev => { ev.target.removeAttribute('aria-invalid'); $('errorBox').classList.add('hidden'); });
+  $('step1').addEventListener('input', ev => { tine(); ev.target.removeAttribute('aria-invalid'); $('errorBox').classList.add('hidden'); });
   $('suma').addEventListener('input', () => {
     const s = $('suma').value.replace(/[.\s]/g,'');
     $('litere').textContent = /^\d{1,7}$/.test(s) && Number(s) >= 1 && Number(s) <= 1000000 ? 'Adică ' + afpSpLitere(Number(s)) + '.' : '';
   });
-  let ultimulCui = '';
+  $('suma').dispatchEvent(new Event('input'));
+  let ultimulCui = $('firma').value ? $('cui').value.toUpperCase().replace(/\s/g,'').replace(/^RO/,'') : '';
   $('cui').addEventListener('change', async () => {
     const c = $('cui').value.toUpperCase().replace(/\s/g,'').replace(/^RO/,'');
     if (!afpSpCuiValid(c) || c === ultimulCui) return;
@@ -513,7 +527,7 @@ function afpSpContract(d, nr, aziIso) {
       else f = await (await fetch(URL_SCRIPT, {method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'cui',cui:c})})).json();
     } catch (_) {}
     if (c !== ultimulCui) return;
-    if (f.success) { $('firma').value = f.firma; $('sediu').value = f.sediu; $('stareCui').textContent = 'Am completat denumirea și sediul de la ANAF. Verifică-le.'; }
+    if (f.success) { $('firma').value = f.firma; $('sediu').value = f.sediu; tine(); $('stareCui').textContent = 'Am completat denumirea și sediul de la ANAF. Verifică-le.'; }
     else $('stareCui').textContent = 'Nu am găsit firma. Completează denumirea și sediul.';
   });
   $('step1').addEventListener('submit', ev => {
@@ -524,6 +538,7 @@ function afpSpContract(d, nr, aziIso) {
     date = r.date;
     const nou = JSON.stringify(date);
     if (nou !== amprenta) { amprenta = nou; requestId = crypto.randomUUID(); $('acord').checked = false; }
+    tine();
     $('preview').innerHTML = afpSpContract(date, '(se pune la trimitere)', azi());
     $('preview').scrollTop = 0;
     pas(2);
@@ -534,7 +549,7 @@ function afpSpContract(d, nr, aziIso) {
     if (b.disabled) return;
     if (!$('acord').checked) return eroare('Bifează confirmarea de sub contract înainte de trimitere.', 'acord');
     $('errorBox').classList.add('hidden');
-    b.disabled = $('inapoi').disabled = true; b.textContent = 'Se trimite…';
+    b.disabled = $('inapoi').disabled = true; b.textContent = 'Se trimite…'; seTrimite = true;
     $('stare').textContent = 'Verificăm datele și pregătim contractul. Durează câteva secunde, nu închide pagina.';
     const c = new AbortController(), t = setTimeout(() => c.abort(), 60000);
     try {
@@ -547,12 +562,12 @@ function afpSpContract(d, nr, aziIso) {
       }
       if (!r.success) { if (r.camp) pas(1); return eroare(r.error || 'Cererea nu a putut fi trimisă.', r.camp); }
       window.afpDemoCerere?.(date); $('titluGata').textContent = r.manual ? 'Am primit cererea' : 'Contractul a plecat'; $('gataAuto').hidden = !!r.manual; $('gataManual').hidden = !r.manual; $('unde').textContent = date.email;
-      pas(3);
+      uita(); pas(3);
       window.afpTrackEvent?.('generate_lead', {source_page:'sponsorizare'});
     } catch (e) {
       eroare('Nu am putut confirma trimiterea. Apasă din nou butonul: dacă cererea a ajuns deja, nu se trimite de două ori.');
     } finally {
-      clearTimeout(t); b.disabled = $('inapoi').disabled = false; b.textContent = 'Trimite-mi contractul'; $('stare').textContent = '';
+      clearTimeout(t); seTrimite = false; b.disabled = $('inapoi').disabled = false; b.textContent = 'Trimite-mi contractul'; $('stare').textContent = '';
     }
   });
   const sus = document.querySelector('.sus');
